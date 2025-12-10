@@ -3,12 +3,39 @@
   "type": "module",
   "version": "0.0.1",
   "scripts": {
-    "dev": "astro dev",
     "build": "astro build",
+    "dev": "astro dev",
     "preview": "astro preview",
-    "astro": "astro"
+    "migrate-test": "node ./.migrate/migrate_html_to_wp_test.cjs",
+    "migrate": "node ./.migrate/migrate_html_to_wp.js",
+    "migrate-pages": "node scripts/migrate-all-pages.js"
   },
   "dependencies": {
-    "astro": "^5.15.2"
-  }
+    "astro": "^5.15.2",
+    "cheerio": "^1.1.2",
+    "cross-fetch": "^4.1.0",
+    "dotenv": "^17.2.3",
+    "form-data": "^4.0.5",
+    "globby": "^16.0.0",
+    "graphql": "^16.11.0",
+    "graphql-request": "^7.3.1",
+    "node-fetch": "^3.3.2",
+    "slugify": "^1.6.6"
+  },
+  "devDependencies": {
+    "@astrojs/sitemap": "^3.6.0",
+    "@astrojs/tailwind": "^6.0.2",
+    "autoprefixer": "^10.4.21",
+    "cssnano": "^7.1.2",
+    "google-fonts-downloader": "^0.0.3",
+    "postcss": "^8.5.6",
+    "postcss-cli": "^11.0.1",
+    "puppeteer": "^24.29.1",
+    "tailwindcss": "^3.4.18"
+  },
+  "description": "```sh npm create astro@latest -- --template basics ```",
+  "main": "vite.config.js",
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
 }

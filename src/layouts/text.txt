@@ -1,0 +1,103 @@
+---
+const { title = "FlyBitLux", description = "FlyBitLux Official Website" } = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+
+    <!-- ✅ WordPress Core + Editor -->
+    <link rel="stylesheet" href="/wp-css/wp-includes-components-style.min.css" />
+    <link rel="stylesheet" href="/wp-css/block-library-style.css" />
+
+    <!-- ✅ Blocksy Theme Core -->
+    <link rel="stylesheet" href="/wp-css/blocksy-combined.css" />
+    <link rel="stylesheet" href="/wp-css/blocksy-overrides.css" />
+    <link rel="stylesheet" href="/wp-css/preferences.css" />
+
+    <!-- ✅ Kadence Blocks Core -->
+    <link rel="stylesheet" href="/wp-css/style-blocks-rowlayout.css" />
+    <link rel="stylesheet" href="/wp-css/style-blocks-column.css" />
+    <link rel="stylesheet" href="/wp-css/style-blocks-advancedbtn.css" />
+    <link rel="stylesheet" href="/wp-css/style-blocks-infobox.css" />
+    <link rel="stylesheet" href="/wp-css/style-blocks-advancedgallery.css" />
+    <link rel="stylesheet" href="/wp-css/style-blocks-accordion.css" />
+    <link rel="stylesheet" href="/wp-css/style-blocks-postgrid.css" />
+    <link rel="stylesheet" href="/wp-css/style-blocks-testimonials.css" />
+
+    <!-- ✅ Splide Carousel (for galleries/testimonials) -->
+    <link rel="stylesheet" href="/wp-css/kb-blocks-splide.min.css" />
+    <link rel="stylesheet" href="/wp-css/kadence-splide.min.css" />
+
+    <!-- ✅ Blocksy Uploads (dynamic styles, global.css, post-8.css) -->
+    <link rel="stylesheet" href="/wp-css/wp-content/uploads/blocksy/css/global.css" />
+    <link rel="stylesheet" href="/wp-css/wp-content/uploads/blocksy/css/post-8.css" />
+
+    <!-- ✅ Main Theme Styles -->
+    <link rel="stylesheet" href="/wp-css/style.min.css" />
+    <link rel="stylesheet" href="/wp-css/style.min1.css" />
+        <link rel="stylesheet" href="/wp-css/style.min2.css" />
+
+    <link rel="stylesheet" href="/wp-css/style.css" />
+
+    <!-- ✅ Blocksy Pro Extensions -->
+    <link rel="stylesheet" href="/wp-css/main.min.css" />
+    <link rel="stylesheet" href="/wp-css/main.min1.css" />
+
+    <link rel="stylesheet" href="/wp-css/main.min2.css" />
+
+    <!-- ✅ Fonts -->
+    <style>
+      @font-face {
+        font-family: "Montserrat";
+        src: url("/wp-css/fonts/montserrat/JTUSjIg1_i6t8kCHKm459WlhyyTh89Y.woff2") format("woff2");
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+
+      @font-face {
+        font-family: "Outfit";
+        src: url("/wp-css/fonts/outfit/QGYvz_MVcBeNP4NJtEtqUYLknw.woff2") format("woff2");
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+
+      :root {
+        --global-body-font-family: "Montserrat", sans-serif;
+        --global-heading-font-family: "Montserrat", sans-serif;
+      }
+    </style>
+
+    <!-- ✅ Kadence Global Variables -->
+    <style id="kadence-blocks-global-variables-inline-css">
+      :root {
+        --global-kb-font-size-sm: clamp(0.8rem, 0.73rem + 0.217vw, 0.9rem);
+        --global-kb-font-size-md: clamp(1.1rem, 0.995rem + 0.326vw, 1.25rem);
+        --global-kb-font-size-lg: clamp(1.75rem, 1.576rem + 0.543vw, 2rem);
+        --global-kb-font-size-xl: clamp(2.25rem, 1.728rem + 1.63vw, 3rem);
+        --global-kb-font-size-xxl: clamp(2.5rem, 1.456rem + 3.26vw, 4rem);
+        --global-kb-font-size-xxxl: clamp(2.75rem, 0.489rem + 7.065vw, 6rem);
+
+        --global-palette1: #3182ce;
+        --global-palette2: #2b6cb0;
+        --global-palette3: #1a202c;
+        --global-palette4: #2d3748;
+        --global-palette5: #4a5568;
+        --global-palette6: #718096;
+        --global-palette7: #edf2f7;
+        --global-palette8: #f7fafc;
+        --global-palette9: #ffffff;
+      }
+    </style>
+  </head>
+
+  <body class="site-body">
+    <slot />
+  </body>
+</html>

@@ -1,0 +1,62 @@
+﻿---
+// src/layouts/BaseLayout.clean.astro
+const { title = "FlyBitLux", description = "FlyBitLux Official Website", image = "/images/og-default.jpg", url = "" } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.ico" />
+
+    <!-- Minimal single stylesheet (create src/styles/main.css or public/css/main.css) -->
+    <link rel="preload" href="/css/main.css" as="style" />
+    <link rel="stylesheet" href="/css/main.css" />
+
+    <!-- Minimal fonts (only what you need) -->
+    <link rel="preload" href="/wp-css/fonts/montserrat/JTUSjIg1_i6t8kCHKm459WlhyyTh89Y.woff2" as="font" type="font/woff2" crossorigin />
+
+    <!-- Basic Open Graph -->
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={image} />
+    <meta property="og:url" content={url || Astro.request.url} />
+
+    <!-- Basic JSON-LD for site -->
+    <script type="application/ld+json" dangerouslySetInnerHTML={`{
+      "@context":"https://schema.org",
+      "@type":"Website",
+      "name":"FlyBitLux",
+      "url":"${Astro.site || ''}"
+    }`} />
+  </head>
+
+  <body class="site-body">
+    <!-- keep header minimal and componentized -->
+    <header id="site-header">
+      <div class="container">
+        <a href="/" class="logo">FlyBitLux</a>
+        <nav id="site-nav">
+          <a href="/">Home</a>
+          <a href="/about/">About</a>
+          <a href="/contact-us/">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer id="site-footer">
+      <div class="container">
+        <small>&copy; {new Date().getFullYear()} FlyBitLux</small>
+      </div>
+    </footer>
+
+    <!-- Minimal JS only if necessary -->
+    <script src="/js/main.js" type="module" defer></script>
+  </body>                                                                                             
+</html>                              

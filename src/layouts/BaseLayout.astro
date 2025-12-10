@@ -1,0 +1,183 @@
+﻿---
+import type { WPPage, SEOData } from "../types/wordpress";
+import "../styles/global.css";
+import "../styles/wp-blocks.css";
+import "../styles/legacy-theme.css";
+import "../styles/vendor-blocks.css";
+import "../styles/inline-styles.css";
+import "../styles/wpr-vars.css";
+// import "../styles/full-site.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+
+interface Props {
+  page?: WPPage;
+  seo?: SEOData;
+  title?: string;
+  description?: string;
+  image?: string;
+  type?: "website" | "article";
+  publishedTime?: string;
+  modifiedTime?: string;
+  author?: string;
+  url?: string;
+}
+
+const {
+  page,
+  seo,
+  title: propTitle,
+  description: propDescription,
+  image: propImage,
+  type = "website",
+  publishedTime,
+  modifiedTime,
+  author,
+  url = "/",
+} = Astro.props;
+
+// Determine SEO values from props or page data
+const siteTitle = "FlyBitLux - Private Jet Charter with Cryptocurrency";
+const siteUrl = "https://flybitlux.com";
+
+const pageTitle = seo?.title || propTitle || page?.title || "FlyBitLux";
+const fullTitle =
+  pageTitle === siteTitle ? pageTitle : `${pageTitle} | FlyBitLux`;
+const metaDescription =
+  seo?.metaDesc ||
+  propDescription ||
+  "Book private jet charters with cryptocurrency. Premium flights, flexible payment options.";
+const ogTitle = seo?.opengraphTitle || pageTitle;
+const ogDescription = seo?.opengraphDescription || metaDescription;
+const ogImage =
+  seo?.opengraphImage?.sourceUrl ||
+  propImage ||
+  page?.featuredImage?.node?.sourceUrl ||
+  `${siteUrl}/og-image.jpg`;
+const canonical = seo?.canonical || `${siteUrl}${page?.uri || url}`;
+
+// Schema.org structured data
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${siteUrl}/#organization`,
+      name: "FlyBitLux",
+      url: siteUrl,
+      logo: {
+        "@type": "ImageObject",
+        url: `${siteUrl}/logo.png`,
+      },
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${siteUrl}/#website`,
+      url: siteUrl,
+      name: siteTitle,
+      publisher: {
+        "@id": `${siteUrl}/#organization`,
+      },
+    },
+    {
+      "@type": type === "article" ? "Article" : "WebPage",
+      "@id": `${canonical}#webpage`,
+      url: canonical,
+      name: pageTitle,
+      description: metaDescription,
+      isPartOf: {
+        "@id": `${siteUrl}/#website`,
+      },
+      ...(type === "article" && publishedTime
+        ? {
+            datePublished: publishedTime,
+            dateModified: modifiedTime || publishedTime,
+            author: {
+              "@type": "Person",
+              name: author || "FlyBitLux Team",
+            },
+          }
+        : {}),
+    },
+  ],
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+
+    <!-- Primary Meta Tags -->
+    <title>{fullTitle}</title>
+    <meta name="title" content={fullTitle} />
+    <meta name="description" content={metaDescription} />
+    <link rel="canonical" href={canonical} />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content={type} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={ogTitle} />
+    <meta property="og:description" content={ogDescription} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:site_name" content="FlyBitLux" />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content={canonical} />
+    <meta property="twitter:title" content={seo?.twitterTitle || ogTitle} />
+    <meta
+      property="twitter:description"
+      content={seo?.twitterDescription || ogDescription}
+    />
+    <meta
+      property="twitter:image"
+      content={seo?.twitterImage?.sourceUrl || ogImage}
+    />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Sitemap -->
+    <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
+
+    <!-- Performance & SEO -->
+    <meta name="theme-color" content="#000000" />
+    {
+      seo?.metaRobotsNoindex === "noindex" && (
+        <meta name="robots" content="noindex,nofollow" />
+      )
+    }
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@200;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </head>
+
+  <body
+    class="site-body home wp-singular page-template-default page page-id-6 wp-custom-logo wp-embed-responsive wp-theme-blocksy wp-child-theme-blocksy-child"
+  >
+    <!-- Skip to main content for accessibility -->
+    <a href="#main-content" class="skip-to-main"> Skip to main content </a>
+
+    <Header />
+
+    <main id="main-content">
+      <div id="wp-scope">
+        <slot />
+      </div>
+    </main>
+
+    <Footer />
+
+    <!-- Put any site-wide scripts at the end here -->
+  </body>
+</html>

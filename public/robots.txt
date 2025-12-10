@@ -1,0 +1,45 @@
+# Robots.txt for FlyBitLux
+
+User-agent: *
+Allow: /
+
+# Disallow admin and private areas
+Disallow: /wp-admin/
+Disallow: /wp-includes/
+Disallow: /wp-content/plugins/
+Disallow: /wp-content/themes/
+Disallow: /cgi-bin/
+Disallow: /*.php$
+Disallow: /*?*
+Disallow: /search
+
+# Allow specific WordPress files
+Allow: /wp-content/uploads/
+Allow: /wp-content/cache/
+
+# Crawl delay (optional, adjust as needed)
+# Crawl-delay: 1
+
+# Sitemaps
+Sitemap: https://flybitlux.com/sitemap-index.xml
+Sitemap: https://flybitlux.com/sitemap.xml
+
+# AI Crawlers
+User-agent: GPTBot
+Allow: /
+Crawl-delay: 2
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+# LLM optimization file
+# See: /llm.txt for AI-optimized content

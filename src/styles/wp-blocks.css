@@ -1,0 +1,29 @@
+/* Container widths similar to Blocksy */
+#wp-shell .ct-container {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+/* Gutenberg block tweaks inside WP content only */
+#wp-scope :where(.wp-block-heading){ font-weight:600; margin:0 0 1em; }
+#wp-scope :where(.wp-block-paragraph){ margin:0 0 1em; line-height:1.6; }
+#wp-scope :where(.wp-block-image img){ max-width:100%; height:auto; display:block; }
+
+/* Common align classes */
+#wp-scope :where(.alignwide){ max-width:1200px; margin-inline:auto; }
+#wp-scope :where(.alignfull){
+  width:100vw;
+  margin-left:calc(50% - 50vw);
+  margin-right:calc(50% - 50vw);
+}
+
+/* Optional: ensure headings use the theme font immediately */
+#wp-scope h1, #wp-scope h2, #wp-scope h3 {
+  font-family: var(--font-family-base, "Montserrat"), Arial, sans-serif;
+}
+
+.site-main .ct-container { max-width: 1200px; margin-inline:auto; padding-inline:1rem; }
+#wp-scope :where(.wp-block-heading){ font-weight:600; margin:0 0 1em; }
+#wp-scope :where(.wp-block-paragraph){ margin:0 0 1em; line-height:1.6; }
+#wp-scope :where(.wp-block-image img){ max-width:100%; height:auto; display:block; }

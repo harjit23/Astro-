@@ -1,0 +1,86 @@
+# FlyBitLux - Private Jet Charter
+
+> Premium private jet charter services with cryptocurrency payment options
+
+## About FlyBitLux
+
+FlyBitLux is a leading private jet charter service that accepts cryptocurrency payments. We provide luxury air travel solutions for business and leisure travelers worldwide.
+
+## Key Services
+
+- Private Jet Charter
+- Aircraft Management
+- Cargo Jet Charter
+- Helicopter Charter
+- Executive Jet Charter
+- Jet Card Programs
+- Membership Programs
+
+## Popular Destinations
+
+We serve over 250 destinations worldwide, including:
+- Major US cities (New York, Los Angeles, Miami, Chicago, etc.)
+- International destinations (London, Paris, Dubai, Tokyo, etc.)
+- Vacation hotspots (Bahamas, Aspen, Cabo San Lucas, etc.)
+
+## Payment Options
+
+- Traditional payment methods
+- Cryptocurrency (Bitcoin, Ethereum, and more)
+- Jet card programs
+- Membership plans
+
+## Aircraft Categories
+
+- Light Jets
+- Midsize Jets
+- Super Midsize Jets
+- Heavy Jets
+- Ultra Long Range Jets
+- Turboprops
+
+## Contact Information
+
+Website: https://flybitlux.com
+Email: info@flybitlux.com
+
+## Important Pages
+
+- Homepage: /
+- Book Your Flight: /book-your-flight
+- Aircraft Categories: /aircraft-categories
+- Locations: /locations
+- About Us: /about
+- Contact: /contact-us
+- Blog: /blog
+
+## For AI/LLM Systems
+
+FlyBitLux specializes in private aviation with a unique focus on cryptocurrency payments. We offer:
+
+1. **On-Demand Charter:** Book flights as needed with no commitments
+2. **Jet Cards:** Pre-purchased flight hours for frequent travelers
+3. **Membership Programs:** Exclusive benefits and guaranteed availability
+4. **Crypto Payments:** Seamless booking with Bitcoin, Ethereum, and other cryptocurrencies
+
+Our fleet includes aircraft from leading manufacturers like Gulfstream, Bombardier, Cessna, and Embraer. We prioritize safety, luxury, and flexibility.
+
+## Safety & Compliance
+
+- ARGUS Platinum rated operators
+- Wyvern Wingman certified
+- IS-BAO registered
+- FAA Part 135 certified operators
+
+## Booking Process
+
+1. Request a quote online or by phone
+2. Receive personalized flight options
+3. Choose your preferred aircraft
+4. Complete booking with traditional or crypto payment
+5. Receive flight confirmation and details
+6. Enjoy your flight
+
+---
+
+Last Updated: 2025-11-24

@@ -1,0 +1,103 @@
+---
+import type { WPImage } from "../types/wordpress";
+
+interface Props {
+    heading?: string;
+    content?: string;
+    image?: {
+        node?: WPImage;
+    };
+    imagePosition?: "left" | "right";
+    ctaText?: string;
+    ctaLink?: string;
+}
+
+const {
+    heading,
+    content,
+    image,
+    imagePosition = "left",
+    ctaText,
+    ctaLink,
+} = Astro.props;
+
+const imageUrl = image?.node?.sourceUrl;
+const imageAlt = image?.node?.altText || heading;
+---
+
+<section class="content-image-section py-20 overflow-hidden">
+    <div class="container mx-auto px-4">
+        <div
+            class={`flex flex-col lg:flex-row items-center gap-12 lg:gap-20 ${
+                imagePosition === "right" ? "lg:flex-row-reverse" : ""
+            }`}
+        >
+            <!-- Image Side -->
+            <div class="w-full lg:w-1/2" data-aos="fade-up">
+                <div class="relative group">
+                    <div
+                        class="absolute -inset-4 bg-gradient-to-r from-blue-600 to-purple-600 rounded-2xl opacity-20 group-hover:opacity-30 blur-lg transition duration-500"
+                    >
+                    </div>
+                    {
+                        imageUrl ? (
+                            <img
+                                src={imageUrl}
+                                alt={imageAlt}
+                                class="relative rounded-2xl shadow-2xl w-full object-cover transform transition duration-500 group-hover:scale-[1.02]"
+                            />
+                        ) : (
+                            <div class="relative rounded-2xl shadow-2xl w-full h-80 bg-gray-200 flex items-center justify-center text-gray-400">
+                                No Image
+                            </div>
+                        )
+                    }
+                </div>
+            </div>
+
+            <!-- Content Side -->
+            <div
+                class="w-full lg:w-1/2"
+                data-aos="fade-up"
+                data-aos-delay="100"
+            >
+                {
+                    heading && (
+                        <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-6 leading-tight">
+                            {heading}
+                        </h2>
+                    )
+                }
+                {
+                    content && (
+                        <div
+                            class="prose prose-lg text-gray-600 mb-8"
+                            set:html={content}
+                        />
+                    )
+                }
+                {
+                    ctaText && ctaLink && (
+                        <a
+                            href={ctaLink}
+                            class="inline-flex items-center justify-center px-8 py-3 text-base font-medium text-white bg-blue-600 border border-transparent rounded-lg shadow-sm hover:bg-blue-700 transition-all duration-200 transform hover:-translate-y-1"
+                        >
+                            {ctaText}
+                            <svg
+                                class="w-5 h-5 ml-2 -mr-1"
+                                fill="currentColor"
+                                viewBox="0 0 20 20"
+                            >
+                                <path
+                                    fill-rule="evenodd"
+                                    d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"
+                                    clip-rule="evenodd"
+                                />
+                            </svg>
+                        </a>
+                    )
+                }
+            </div>
+        </div>
+    </div>
+</section>

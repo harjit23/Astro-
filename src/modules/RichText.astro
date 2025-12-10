@@ -1,0 +1,121 @@
+---
+// src/modules/RichText.astro
+const { content } = Astro.props;
+---
+
+<div class="rich-text-wrapper">
+  <article class="prose" set:html={content} />
+</div>
+
+<style>
+  .rich-text-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 3rem 1rem;
+  }
+
+  .prose {
+    max-width: 800px;
+    margin: 0 auto;
+    font-size: 1.125rem;
+    line-height: 1.75;
+    color: #374151;
+  }
+
+  .prose :global(h1) {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-top: 2.5rem;
+    margin-bottom: 1.25rem;
+    color: #111827;
+    line-height: 1.2;
+  }
+
+  .prose :global(h2) {
+    font-size: 2rem;
+    font-weight: 600;
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+    color: #1f2937;
+    line-height: 1.3;
+  }
+
+  .prose :global(h3) {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-top: 1.5rem;
+    margin-bottom: 0.75rem;
+    color: #374151;
+  }
+
+  .prose :global(p) {
+    margin-bottom: 1.5rem;
+    line-height: 1.8;
+  }
+
+  .prose :global(a) {
+    color: #3b82f6;
+    text-decoration: underline;
+    transition: color 0.2s ease;
+  }
+
+  .prose :global(a:hover) {
+    color: #2563eb;
+  }
+
+  .prose :global(ul),
+  .prose :global(ol) {
+    margin-left: 2rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .prose :global(li) {
+    margin-bottom: 0.75rem;
+  }
+
+  .prose :global(img) {
+    max-width: 100%;
+    height: auto;
+    border-radius: 0.5rem;
+    margin: 2rem 0;
+  }
+
+  .prose :global(blockquote) {
+    border-left: 4px solid #3b82f6;
+    padding-left: 1.5rem;
+    margin: 2rem 0;
+    font-style: italic;
+    color: #6b7280;
+  }
+
+  .prose :global(strong) {
+    font-weight: 600;
+    color: #111827;
+  }
+
+  .prose :global(code) {
+    background: #f3f4f6;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.25rem;
+    font-size: 0.9em;
+    font-family: "Courier New", monospace;
+  }
+
+  @media (max-width: 768px) {
+    .rich-text-wrapper {
+      padding: 2rem 1rem;
+    }
+
+    .prose {
+      font-size: 1rem;
+    }
+
+    .prose :global(h1) {
+      font-size: 2rem;
+    }
+
+    .prose :global(h2) {
+      font-size: 1.75rem;
+    }
+  }
+</style>

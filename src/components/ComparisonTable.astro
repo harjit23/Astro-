@@ -1,0 +1,40 @@
+---
+interface Props {
+  title?: string;
+  rows?: Array<{
+    column1?: string;
+    column2?: string;
+    column3?: string;
+  }>;
+}
+
+const { title, rows } = Astro.props;
+---
+
+<div class="comparison-table my-12 overflow-x-auto">
+  {title && <h3 class="text-2xl font-bold mb-6 text-center">{title}</h3>}
+
+  <table
+    class="w-full min-w-[600px] border-collapse bg-white shadow-sm rounded-lg overflow-hidden"
+  >
+    <tbody>
+      {
+        rows?.map((row, index) => (
+          <tr class={index % 2 === 0 ? "bg-gray-50" : "bg-white"}>
+            <td class="p-4 border-b border-gray-100 font-medium text-gray-900 w-1/3">
+              {row.column1}
+            </td>
+            <td class="p-4 border-b border-gray-100 text-gray-700 w-1/3">
+              {row.column2}
+            </td>
+            {row.column3 && (
+              <td class="p-4 border-b border-gray-100 text-gray-700 w-1/3">
+                {row.column3}
+              </td>
+            )}
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>

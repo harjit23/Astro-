@@ -1,0 +1,141 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getPageByUri, getAllPages } from "../lib/wp";
+import type { PageBlock } from "../types/wordpress";
+
+// Components
+import Hero from "../modules/Hero.astro";
+import RichText from "../modules/RichText.astro";
+import FAQ from "../components/FAQ.astro";
+import CTA from "../components/CTA.astro";
+import Testimonial from "../components/Testimonial.astro";
+import ComparisonTable from "../components/ComparisonTable.astro";
+import FeatureGrid from "../components/FeatureGrid.astro";
+import ContentImage from "../components/ContentImage.astro";
+import Placeholder from "../modules/Placeholder.astro";
+
+// Get the slug from URL params
+const { slug } = Astro.params;
+console.log(`[Page] Requesting slug: ${slug}`);
+
+// Construct the URI (WordPress uses leading slash)
+const uri = slug ? `/${slug}/` : "/";
+console.log(`[Page] Constructed URI: ${uri}`);
+
+// Fetch page data from WordPress
+let pageData;
+try {
+  const response = await getPageByUri(uri);
+  pageData = response.nodeByUri;
+  console.log(
+    `[Page] Data fetched for ${uri}:`,
+    pageData ? "Found" : "Not Found",
+  );
+} catch (error) {
+  console.error(`[Page] Error fetching page for URI: ${uri}`, error);
+  pageData = null;
+}
+
+// If no page found, set 404 status
+if (!pageData) {
+  console.log(`[Page] No data found for ${uri}, rendering 404`);
+  Astro.response.status = 404;
+}
+
+const blocks = pageData?.pageBuilderBlocks?.pageBlocks ?? [];
+
+// Generate static paths for all pages at build time
+export async function getStaticPaths() {
+  const allPages: Array<{ params: { slug: string } }> = [];
+  let hasNextPage = true;
+  let after: string | undefined = undefined;
+
+  // Fetch all pages with pagination
+  while (hasNextPage) {
+    try {
+      const response = await getAllPages(after);
+      const pages = response.pages.nodes;
+      const pageInfo = response.pages.pageInfo;
+
+      // Add each page to static paths
+      pages.forEach((page) => {
+        // Remove leading and trailing slashes for the slug param
+        const slug = page.uri.replace(/^\/|\/$/g, "");
+        if (slug) {
+          allPages.push({ params: { slug } });
+        }
+      });
+
+      hasNextPage = pageInfo.hasNextPage;
+      after = pageInfo.endCursor;
+    } catch (error) {
+      console.error("[getStaticPaths] Error fetching pages:", error);
+      hasNextPage = false;
+    }
+  }
+
+  console.log(`[getStaticPaths] Generated ${allPages.length} static paths`);
+  return allPages;
+}
+---
+
+{
+  pageData ? (
+    <BaseLayout
+      page={pageData}
+      seo={pageData.seo}
+      title={pageData.title}
+      type="website"
+      url={pageData.uri}
+    >
+      {blocks.map((block: PageBlock) => {
+        switch (block.__typename) {
+          case "PageBuilderBlocksPageBlocksHeroLayout":
+            return <Hero {...block} />;
+
+          case "PageBuilderBlocksPageBlocksRichTextLayout":
+            return <RichText {...block} />;
+
+          case "PageBuilderBlocksPageBlocksFaqLayout":
+            return <FAQ {...block} />;
+
+          case "PageBuilderBlocksPageBlocksCtaLayout":
+            return <CTA {...block} />;
+
+          case "PageBuilderBlocksPageBlocksTestimonialLayout":
+            return <Testimonial {...block} />;
+
+          case "PageBuilderBlocksPageBlocksComparisonTableLayout":
+            return <ComparisonTable {...block} />;
+
+          case "PageBuilderBlocksPageBlocksFeatureGridLayout":
+            return <FeatureGrid {...block} />;
+
+          case "PageBuilderBlocksPageBlocksContentImageLayout":
+            return <ContentImage {...block} />;
+
+          default:
+            console.warn(`[Page] Unknown block type: ${block.__typename}`);
+            return <Placeholder label={block.__typename} />;
+        }
+      })}
+    </BaseLayout>
+  ) : (
+    <BaseLayout title="404 - Page Not Found" type="website" url="/404">
+      <section class="py-20 px-4 text-center">
+        <div class="container mx-auto max-w-4xl">
+          <h2 class="text-3xl font-semibold mb-8">Page Not Found</h2>
+          <p class="text-xl mb-10">
+            The page you are looking for does not exist or has been moved.
+          </p>
+          <a
+            href="/"
+            class="inline-block bg-primary text-white px-8 py-4 rounded-lg font-bold hover:bg-opacity-90 transition-all"
+          >
+            Go Back Home
+          </a>
+        </div>
+      </section>
+    </BaseLayout>
+  )
+}
